@@ -1,0 +1,64 @@
+@model List<RealEstateApp.Models.Enquiry>
+@{
+    ViewData["Title"] = "All Enquiries";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">
+            <i class="fas fa-envelope text-warning me-2"></i>All Enquiries
+        </h3>
+        <a href="/Admin/Dashboard" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Dashboard
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>No enquiries found.
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow rounded-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Property</th>
+                            <th>From User</th>
+                            <th>Message</th>
+                            <th>Phone</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold small">
+                                    @if (e.Property != null)
+                                    {
+                                        @e.Property.Title
+                                    }
+                                </td>
+                                <td>
+                                    @if (e.User != null)
+                                    {
+                                        <span class="fw-bold">@e.User.FullName</span>
+                                        <br />
+                                        <small class="text-muted">@e.User.Email</small>
+                                    }
+                                </td>
+                                <td class="text-muted small" style="max-width:200px;">@e.Message</td>
+                                <td>@e.ContactPhone</td>
+                                <td class="small text-muted">@e.CreatedAt.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

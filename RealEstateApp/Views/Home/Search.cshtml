@@ -1,0 +1,116 @@
+@model RealEstateApp.ViewModels.PropertySearchViewModel
+@{
+    ViewData["Title"] = "Search Properties";
+}
+
+<!-- Search Header -->
+<div class="bg-dark text-white py-4">
+    <div class="container">
+        <h2 class="fw-bold mb-3">
+            <i class="fas fa-search text-warning me-2"></i>Search Properties
+        </h2>
+        <form action="/Home/Search" method="get">
+            <div class="row g-2">
+                <div class="col-md-2">
+                    <input type="text" name="City" value="@Model.City" class="form-control" placeholder="City" />
+                </div>
+                <div class="col-md-2">
+                    <select name="PropertyType" class="form-select">
+                        <option value="">All Types</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="House">House</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Plot">Plot</option>
+                        <option value="Commercial">Commercial</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="ListingType" class="form-select">
+                        <option value="">Buy / Rent</option>
+                        <option value="Sale">Sale</option>
+                        <option value="Rent">Rent</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="Min Price" />
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Max Price" />
+                </div>
+                <div class="col-md-1">
+                    <input type="number" name="MinBedrooms" value="@Model.MinBedrooms" class="form-control" placeholder="Beds" />
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="container my-4">
+    <p class="text-muted fw-bold">@Model.Properties.Count properties found</p>
+
+    @if (Model.Properties.Count == 0)
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            No properties found. Try adjusting your search filters.
+        </div>
+    }
+
+    <div class="row g-4">
+        @foreach (var prop in Model.Properties)
+        {
+            @* ── Pick the correct image for THIS property ── *@
+            string imgUrl = "/images/no-image.png";
+            if (prop.Images != null && prop.Images.Count > 0)
+            {
+                var primaryImg = prop.Images.FirstOrDefault(i => i.IsPrimary);
+                imgUrl = primaryImg != null ? primaryImg.ImageUrl : prop.Images.First().ImageUrl;
+            }
+
+            string badgeClass = prop.ListingType == "Sale" ? "bg-success" : "bg-info";
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow border-0 rounded-4 property-card">
+                    <div class="position-relative">
+                        <img src="@imgUrl"
+                             class="card-img-top rounded-top-4"
+                             style="height:200px; object-fit:cover;"
+                             alt="@prop.Title"
+                             onerror="this.src='/images/no-image.png'" />
+                        <span class="badge @badgeClass position-absolute top-0 start-0 m-2">
+                            @prop.ListingType
+                        </span>
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-2">
+                            @prop.PropertyType
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">@prop.Title</h6>
+                        <p class="text-muted small mb-1">
+                            <i class="fas fa-map-marker-alt text-danger me-1"></i>@prop.Address, @prop.City
+                        </p>
+                        <h5 class="text-warning fw-bold">&#8377;@prop.Price.ToString("N0")
+                            @if (prop.ListingType == "Rent") { <small class="fs-6">/mo</small> }
+                        </h5>
+                        <div class="d-flex gap-2 text-muted small">
+                            @if (prop.Bedrooms > 0) { <span><i class="fas fa-bed me-1"></i>@prop.Bedrooms Beds</span> }
+                            @if (prop.Bathrooms > 0) { <span><i class="fas fa-bath me-1"></i>@prop.Bathrooms Baths</span> }
+                            <span><i class="fas fa-vector-square me-1"></i>@prop.Area sqft</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="/Property/Details/@prop.Id" class="btn btn-sm btn-outline-warning w-100">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

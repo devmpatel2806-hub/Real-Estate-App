@@ -1,0 +1,9 @@
+wwwroot\css\site.css
+wwwroot\images\no-image.png
+wwwroot\images\properties\6dd0b0a5-2d33-491a-b0a1-c8c4453aa081.png
+wwwroot\images\properties\property1.jpg
+wwwroot\images\properties\property2.jpg
+wwwroot\images\properties\property3.jpg
+wwwroot\images\properties\property4.jpg
+wwwroot\images\properties\property5.jpg
+wwwroot\images\properties\property6.jpg

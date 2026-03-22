@@ -1,0 +1,184 @@
+@model RealEstateApp.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-plus fa-3x text-warning mb-2"></i>
+                    <h3 class="fw-bold">Create Account</h3>
+                    <p class="text-muted">Join RealEstate Pro today</p>
+                </div>
+
+                @Html.ValidationSummary(false, "", new { @class = "alert alert-danger rounded-3" })
+
+                <form action="/Account/Register" method="post" id="registerForm" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="FullName" id="FullName"
+                               class="form-control"
+                               placeholder="e.g. Rahul Sharma"
+                               value="@(Model != null ? Model.FullName : "")"
+                               minlength="3" required />
+                        <div class="form-text text-muted">Minimum 3 characters</div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" name="Email" id="Email"
+                               class="form-control"
+                               placeholder="e.g. rahul@gmail.com"
+                               value="@(Model != null ? Model.Email : "")"
+                               required />
+                        <div class="form-text text-muted">Enter valid email like name@gmail.com</div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light fw-bold">+91</span>
+                            <input type="tel" name="Phone" id="Phone"
+                                   class="form-control"
+                                   placeholder="10-digit mobile number"
+                                   value="@(Model != null ? Model.Phone : "")"
+                                   pattern="[6-9][0-9]{9}"
+                                   maxlength="10"
+                                   required />
+                        </div>
+                        <small class="text-danger d-none" id="phoneErr">
+                            <i class="fas fa-times-circle me-1"></i>Enter valid 10-digit number starting with 6, 7, 8 or 9
+                        </small>
+                        <div class="form-text text-muted">Must be 10 digits starting with 6-9 (e.g. 9876543210)</div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" name="Password" id="Password"
+                                   class="form-control"
+                                   placeholder="Create a strong password"
+                                   minlength="8" required />
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="togglePass('Password','eyeIcon1')">
+                                <i class="fas fa-eye" id="eyeIcon1"></i>
+                            </button>
+                        </div>
+                        <!-- Live password strength rules -->
+                        <div class="mt-2 p-2 bg-light rounded-3 small" id="pwRules">
+                            <div id="r-len"  class="text-danger"><i class="fas fa-times-circle me-1"></i>Minimum 8 characters</div>
+                            <div id="r-up"   class="text-danger"><i class="fas fa-times-circle me-1"></i>At least 1 uppercase letter (A-Z)</div>
+                            <div id="r-lo"   class="text-danger"><i class="fas fa-times-circle me-1"></i>At least 1 lowercase letter (a-z)</div>
+                            <div id="r-num"  class="text-danger"><i class="fas fa-times-circle me-1"></i>At least 1 number (0-9)</div>
+                            <div id="r-sp"   class="text-danger"><i class="fas fa-times-circle me-1"></i>At least 1 special character (&#64;&#36;!%*?&amp;)</div>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Confirm Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" name="ConfirmPassword" id="ConfirmPassword"
+                                   class="form-control"
+                                   placeholder="Re-enter your password"
+                                   required />
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="togglePass('ConfirmPassword','eyeIcon2')">
+                                <i class="fas fa-eye" id="eyeIcon2"></i>
+                            </button>
+                        </div>
+                        <small id="matchMsg" class="mt-1 d-block"></small>
+                    </div>
+
+                    <!-- Role -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Register As <span class="text-danger">*</span></label>
+                        <select name="Role" class="form-select">
+                            <option value="User">👤 User — Browse &amp; Enquire on Properties</option>
+                            <option value="Agent">🏢 Agent — List &amp; Manage Properties</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 fw-bold py-2 fs-5">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    Already have an account?
+                    <a href="/Account/Login" class="text-warning fw-bold">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle show/hide password
+    function togglePass(inputId, iconId) {
+        const inp  = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            inp.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    // Phone: numbers only
+    document.getElementById('Phone').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        const err = document.getElementById('phoneErr');
+        if (this.value.length > 0 && !/^[6-9][0-9]{9}$/.test(this.value)) {
+            err.classList.remove('d-none');
+        } else {
+            err.classList.add('d-none');
+        }
+    });
+
+    // Live password rules checker
+    function checkRule(id, passed) {
+        const el = document.getElementById(id);
+        if (passed) {
+            el.className = 'text-success';
+            el.querySelector('i').className = 'fas fa-check-circle me-1';
+        } else {
+            el.className = 'text-danger';
+            el.querySelector('i').className = 'fas fa-times-circle me-1';
+        }
+    }
+
+    document.getElementById('Password').addEventListener('input', function () {
+        const v = this.value;
+        checkRule('r-len', v.length >= 8);
+        checkRule('r-up',  /[A-Z]/.test(v));
+        checkRule('r-lo',  /[a-z]/.test(v));
+        checkRule('r-num', /[0-9]/.test(v));
+        checkRule('r-sp',  /[@@$!%*?&]/.test(v));
+        checkMatchMsg();
+    });
+
+    document.getElementById('ConfirmPassword').addEventListener('input', checkMatchMsg);
+
+    function checkMatchMsg() {
+        const p1  = document.getElementById('Password').value;
+        const p2  = document.getElementById('ConfirmPassword').value;
+        const msg = document.getElementById('matchMsg');
+        if (!p2) { msg.innerHTML = ''; return; }
+        if (p1 === p2) {
+            msg.innerHTML = '<span class="text-success"><i class="fas fa-check-circle me-1"></i>Passwords match!</span>';
+        } else {
+            msg.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Passwords do not match</span>';
+        }
+    }
+</script>

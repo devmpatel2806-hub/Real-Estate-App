@@ -1,0 +1,19 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Views\Account\Register.cshtml(167,31): error RZ1005: "$" is not valid at the start of a code block.  Only identifiers, keywords, comments, "(" and "{" are valid. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Controllers\AccountController.cs(11,35): warning CS9113: Parameter 'roleManager' is unread. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Controllers\PropertyController.cs(14,29): warning CS9113: Parameter 'env' is unread. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\obj\Debug\net8.0\Microsoft.CodeAnalysis.Razor.Compiler\Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator\Views_Account_Register_cshtml.g.cs(360,13): error CS1501: No overload for method 'Write' takes 0 arguments [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+
+Build FAILED.
+
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Controllers\AccountController.cs(11,35): warning CS9113: Parameter 'roleManager' is unread. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Controllers\PropertyController.cs(14,29): warning CS9113: Parameter 'env' is unread. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\Views\Account\Register.cshtml(167,31): error RZ1005: "$" is not valid at the start of a code block.  Only identifiers, keywords, comments, "(" and "{" are valid. [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\obj\Debug\net8.0\Microsoft.CodeAnalysis.Razor.Compiler\Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator\Views_Account_Register_cshtml.g.cs(360,13): error CS1501: No overload for method 'Write' takes 0 arguments [C:\Users\Admin\Downloads\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\RealEstateApp.csproj]
+    2 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:02.88
+
+Workload updates are available. Run `dotnet workload list` for more information.

@@ -1,0 +1,97 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = RealEstateApp
+build_property.RootNamespace = RealEstateApp
+build_property.ProjectDir = C:\Users\DEV\Desktop\RealEstateApp_FINAL_v4\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\DEV\Desktop\RealEstateApp_FINAL_v4\RealEstateApp_FINAL_v4\RealEstateApp_FULL\RealEstateApp
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Admin/Enquiries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRW5xdWlyaWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Admin/Properties.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUHJvcGVydGllcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Agent/AddProperty.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWdlbnRcQWRkUHJvcGVydHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Agent/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWdlbnRcRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Agent/EditProperty.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWdlbnRcRWRpdFByb3BlcnR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Agent/Enquiries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWdlbnRcRW5xdWlyaWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Home/Search.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTZWFyY2guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Property/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvcGVydHlcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/DEV/Desktop/RealEstateApp_FINAL_v4/RealEstateApp_FINAL_v4/RealEstateApp_FULL/RealEstateApp/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

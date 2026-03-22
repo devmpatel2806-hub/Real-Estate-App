@@ -1,0 +1,253 @@
+@model RealEstateApp.Models.Property
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container my-4">
+    <div class="row">
+
+        <!-- Left Column -->
+        <div class="col-lg-8">
+
+            <!-- Image Carousel -->
+            @if (Model.Images != null && Model.Images.Count > 0)
+            {
+                <div id="propCarousel" class="carousel slide rounded-4 overflow-hidden shadow mb-4" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        @{ int imgIndex = 0; }
+                        @foreach (var image in Model.Images)
+                        {
+                            string activeClass = imgIndex == 0 ? "active" : "";
+                            <div class="carousel-item @activeClass">
+                                <img src="@image.ImageUrl"
+                                     class="d-block w-100"
+                                     style="height:400px; object-fit:cover;"
+                                     alt="@Model.Title"
+                                     onerror="this.src='/images/no-image.png'" />
+                            </div>
+                            imgIndex++;
+                        }
+                    </div>
+                    @if (Model.Images.Count > 1)
+                    {
+                        <button class="carousel-control-prev" type="button" data-bs-target="#propCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#propCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    }
+                </div>
+            }
+            else
+            {
+                <img src="/images/no-image.png"
+                     class="img-fluid rounded-4 shadow mb-4 w-100"
+                     style="height:400px; object-fit:cover;" />
+            }
+
+            <!-- Property Details Card -->
+            <div class="card border-0 shadow rounded-4 p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                    <div>
+                        <span class="badge bg-success me-2 px-3 py-2">@Model.ListingType</span>
+                        <span class="badge bg-secondary px-3 py-2">@Model.PropertyType</span>
+                        <h2 class="fw-bold mt-2">@Model.Title</h2>
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt text-danger me-1"></i>
+                            @Model.Address, @Model.City
+                        </p>
+                    </div>
+                    <div class="text-end">
+                        <h2 class="text-warning fw-bold">
+                            &#8377;@Model.Price.ToString("N0")
+                            @if (Model.ListingType == "Rent")
+                            {
+                                <small class="fs-6 text-muted">/mo</small>
+                            }
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="row g-3 mb-4 text-center">
+                    @if (Model.Bedrooms > 0)
+                    {
+                        <div class="col-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-bed fa-2x text-warning"></i>
+                                <p class="mb-0 fw-bold mt-1">@Model.Bedrooms Bedrooms</p>
+                            </div>
+                        </div>
+                    }
+                    @if (Model.Bathrooms > 0)
+                    {
+                        <div class="col-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-bath fa-2x text-warning"></i>
+                                <p class="mb-0 fw-bold mt-1">@Model.Bathrooms Bathrooms</p>
+                            </div>
+                        </div>
+                    }
+                    <div class="col-3">
+                        <div class="bg-light rounded-3 p-3">
+                            <i class="fas fa-vector-square fa-2x text-warning"></i>
+                            <p class="mb-0 fw-bold mt-1">@Model.Area sq.ft</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold">Description</h5>
+                <p class="text-muted">@Model.Description</p>
+                <p class="text-muted small">
+                    <i class="fas fa-calendar me-1"></i>
+                    Listed on: @Model.CreatedAt.ToString("dd MMM yyyy")
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+
+            <!-- Agent Info -->
+            @if (Model.Agent != null)
+            {
+                <div class="card border-0 shadow rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-user-tie text-warning me-2"></i>Agent Details
+                    </h5>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3"
+                             style="width:50px; height:50px;">
+                            <i class="fas fa-user text-dark fa-lg"></i>
+                        </div>
+                        <div>
+                            <p class="fw-bold mb-0">@Model.Agent.FullName</p>
+                            <small class="text-muted">Verified Agent</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-1">
+                        <i class="fas fa-envelope me-2"></i>@Model.Agent.Email
+                    </p>
+                    @if (!string.IsNullOrEmpty(Model.Agent.Phone))
+                    {
+                        <p class="text-muted small">
+                            <i class="fas fa-phone me-2"></i>+91 @Model.Agent.Phone
+                        </p>
+                    }
+                </div>
+            }
+
+            <!-- Enquiry Form -->
+            <div class="card border-0 shadow rounded-4 p-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-envelope text-warning me-2"></i>Send Enquiry
+                </h5>
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <form action="/Property/Enquire" method="post" id="enquiryForm" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="PropertyId" value="@Model.Id" />
+
+                        <!-- Message -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Your Message <span class="text-danger">*</span></label>
+                            <textarea name="Message" id="enqMsg" rows="3"
+                                      class="form-control"
+                                      placeholder="I am interested in this property. Please contact me."
+                                      minlength="10" maxlength="500"
+                                      required></textarea>
+                            <div class="d-flex justify-content-between mt-1">
+                                <small class="text-danger d-none" id="msgErr">Minimum 10 characters required</small>
+                                <small class="text-muted ms-auto"><span id="msgCount">0</span>/500</small>
+                            </div>
+                        </div>
+
+                        <!-- Contact Phone -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Contact Phone <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light fw-bold">+91</span>
+                                <input type="tel" name="ContactPhone" id="enqPhone"
+                                       class="form-control"
+                                       placeholder="10-digit mobile number"
+                                       pattern="[6-9][0-9]{9}"
+                                       maxlength="10"
+                                       required />
+                            </div>
+                            <small class="text-danger d-none" id="phoneErr">
+                                <i class="fas fa-times-circle me-1"></i>Enter valid 10-digit number starting with 6, 7, 8 or 9
+                            </small>
+                            <div class="form-text text-muted">10 digits, starting with 6-9 (e.g. 9876543210)</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 fw-bold" id="enqBtn">
+                            <i class="fas fa-paper-plane me-2"></i>Send Enquiry
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Please <a href="/Account/Login" class="fw-bold">Login</a> to send an enquiry.
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Phone: allow numbers only, max 10 digits
+    const enqPhone = document.getElementById('enqPhone');
+    if (enqPhone) {
+        enqPhone.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+            const err = document.getElementById('phoneErr');
+            if (this.value.length > 0 && !/^[6-9][0-9]{9}$/.test(this.value)) {
+                err.classList.remove('d-none');
+            } else {
+                err.classList.add('d-none');
+            }
+        });
+    }
+
+    // Message: live character counter
+    const enqMsg = document.getElementById('enqMsg');
+    if (enqMsg) {
+        enqMsg.addEventListener('input', function () {
+            document.getElementById('msgCount').textContent = this.value.length;
+            const err = document.getElementById('msgErr');
+            if (this.value.length > 0 && this.value.length < 10) {
+                err.classList.remove('d-none');
+            } else {
+                err.classList.add('d-none');
+            }
+        });
+    }
+
+    // Form submit validation
+    const enquiryForm = document.getElementById('enquiryForm');
+    if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function (e) {
+            let valid = true;
+
+            const phone = document.getElementById('enqPhone').value;
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                document.getElementById('phoneErr').classList.remove('d-none');
+                valid = false;
+            }
+
+            const msg = document.getElementById('enqMsg').value;
+            if (msg.length < 10) {
+                document.getElementById('msgErr').classList.remove('d-none');
+                valid = false;
+            }
+
+            if (!valid) e.preventDefault();
+        });
+    }
+</script>

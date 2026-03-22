@@ -1,0 +1,28 @@
+body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+
+.property-card { transition: transform 0.2s, box-shadow 0.2s; }
+.property-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15) !important; }
+
+.hero-section { min-height: 60vh; display: flex; align-items: center; }
+
+.navbar { padding: 12px 0; }
+.navbar-brand { font-size: 1.4rem; letter-spacing: 0.5px; }
+
+.btn-warning { background-color: #f0a500; border-color: #f0a500; color: #1a1a1a; }
+.btn-warning:hover { background-color: #d4900a; border-color: #d4900a; }
+
+.card { transition: box-shadow 0.2s; }
+
+.badge { font-weight: 500; letter-spacing: 0.3px; }
+
+.table th { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6c757d; }
+
+.rounded-4 { border-radius: 1rem !important; }
+.rounded-top-4 { border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important; }
+
+footer a { color: #f0a500; text-decoration: none; }
+
+@media (max-width: 768px) {
+    .hero-section { min-height: auto; padding: 2rem 0; }
+    .display-4 { font-size: 2rem; }
+}
